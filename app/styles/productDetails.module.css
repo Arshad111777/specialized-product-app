@@ -1,0 +1,184 @@
+.container {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  align-items: flex-start;
+}
+
+.mediaColumn {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.thumb,
+.thumbActive {
+  width: 64px;
+  height: 64px;
+  padding: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.thumb img,
+.thumbActive img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbActive {
+  border-color: #333;
+}
+
+.viewer {
+  width: 420px;
+  height: 560px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f6f6f6;
+}
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 320ms ease;
+}
+
+.slide {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.controls {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls button {
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #ddd;
+  width: 36px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dots {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.dot,
+.dotActive {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.2);
+  border: none;
+  cursor: pointer;
+}
+
+.dotActive {
+  background: #333;
+}
+
+.detailsColumn {
+  flex: 1;
+  min-width: 320px;
+}
+
+.title {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.category {
+  color: #666;
+  font-size: 14px;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.description {
+  color: #333;
+  line-height: 1.5;
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.qtyLabel {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.qtySelect {
+  padding: 6px 8px;
+}
+
+.addButton {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.fallback {
+  display: none;
+}
+
+/* When Polaris web components are not present, show native fallback */
+:where(.polaris-loaded) .fallback {
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .container { flex-direction: column; }
+  .viewer { width: 100%; height: 420px; }
+  .thumbs { flex-direction: row; }
+  .thumb, .thumbActive { width: 56px; height: 56px; }
+}

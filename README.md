@@ -235,3 +235,27 @@ Shopify:
 Internationalization:
 
 - [Internationalizing your app](https://shopify.dev/docs/apps/best-practices/internationalization/getting-started)
+
+Single product route integration
+
+- Route: `app/routes/app.products.$id.jsx` — contains a loader that will attempt to fetch product data from the Shopify Storefront API using the route `params.id` as the product handle. If the Storefront env vars are not configured it falls back to mock data for local development.
+- Styles: `app/styles/productDetails.module.css` — styles for the vertical swiper and product details.
+
+Required environment variables (set in your deployment or local `.env`):
+
+```
+SHOPIFY_STORE_DOMAIN=your-shop.myshopify.com
+SHOPIFY_STOREFRONT_ACCESS_TOKEN=your_storefront_access_token
+# Optional: override default constructed storefront url
+SHOPIFY_STOREFRONT_API_URL=https://your-shop.myshopify.com/api/2024-10/graphql.json
+```
+
+Polaris Web Components
+
+The route renders a `polaris-button` web component if Polaris Web Components are loaded in the app shell. If you prefer the CDN approach for quick testing, add the script and styles to your root HTML as shown earlier in this README. The product page also renders a native fallback button when Polaris is not present.
+
+Next steps
+
+- Wire Add-to-cart to Storefront cart mutations or your cart implementation.
+- Replace the product fetch with your MCP-backed server API if you want to centralize requests and caching.
+
